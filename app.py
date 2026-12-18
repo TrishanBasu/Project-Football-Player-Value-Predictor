@@ -196,18 +196,22 @@ st.markdown(
 )
 
 st.subheader(f"Valuation Estimate: {name} ({subposition} • {club})")
-c1, c2, c3 = st.columns(3)
+
+c1, c2, c3 = st.columns([1.2, 1, 1])
 c1.metric("Final Market Value", f"€{res['calibrated_eur']:,.0f}")
-c2.metric("Position-Blended RF", f"€{res['blended_eur']:,.0f}")
-c3.metric("Global RF Baseline", f"€{res['raw_eur']:,.0f}")
+c2.metric("Age & Reputation", f"{age} yrs • PR {pr}/10")
 
 if position_category == "Attackers":
+    c3.metric("Key Attacking Stats", f"{goals}G • {assists}A ({matches} MP)")
     st.caption("Priority Order: **Player Reputation → Age → Matches Played → Goals → Assists**")
 elif position_category == "Midfielders":
+    c3.metric("Key Midfield Stats", f"{assists}A • {passing_accuracy}% Pass • {ball_recoveries} Rec")
     st.caption("Priority Order: **Player Reputation → Age → Matches Played → Assists → Passing % → Ball Winning**")
 elif position_category == "Defenders":
+    c3.metric("Key Defensive Stats", f"{clean_sheets} CS • {tackles + interceptions} Tkl+Int")
     st.caption("Priority Order: **Player Reputation → Age → Matches Played → Clean Sheets → Defensive Contributions**")
 else:
+    c3.metric("Key Goalkeeper Stats", f"{clean_sheets} CS • {saves} Saves ({matches} MP)")
     st.caption("Priority Order: **Player Reputation → Age → Matches Played → Clean Sheets = Saves**")
 
 st.subheader(f"Feature Importance ({position_category})")
